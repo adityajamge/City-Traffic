@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <viewsettings>
-    <scheme name="real world"/>
+    <scheme name="real world">
+        <!-- 3 = raster images, so vehicles with an imgFile show their picture -->
+        <vehicles vehicleQuality="3"/>
+    </scheme>
     <!-- Milliseconds of pause per step: 100 is real time, lower is faster -->
     <delay value="100"/>
     <!-- zoom: bigger is closer. x and y: the point at the centre of the screen -->

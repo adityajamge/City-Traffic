@@ -1,4 +1,4 @@
-"""Redraw the scenery: building pictures in images/ and scenery.add.xml.
+"""Redraw the pictures in images/ (buildings, auto rickshaw) and scenery.add.xml.
 
 Only needed if you want to change the scenery (python -m pip install pillow).
 """
@@ -160,10 +160,39 @@ def house(rng, width, wall, style):
     return img
 
 
+def auto_rickshaw():
+    """Top view of an auto rickshaw. The front points up, as sumo-gui expects."""
+    img = Image.new("RGBA", (280, 540), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    black, green, yellow = (20, 20, 20), (25, 135, 70), (255, 204, 0)
+    d.rounded_rectangle([116, 2, 164, 110], 20, fill=black)                 # front wheel
+    for x in (0, 232):                                                      # rear wheels
+        d.rounded_rectangle([x, 370, x + 47, 500], 18, fill=black)
+    body = [(92, 30), (188, 30), (232, 130), (258, 200), (258, 515), (235, 537),
+            (45, 537), (22, 515), (22, 200), (48, 130)]
+    d.polygon(body, fill=green)
+    d.line(body + body[:1], fill=black, width=12, joint="curve")
+    d.ellipse([116, 40, 164, 82], fill=(255, 250, 210), outline=black, width=7)  # headlight
+    for x0, x1 in ((4, 52), (276, 228)):                                    # mirrors
+        d.line([x1, 160, x0, 132], fill=black, width=12)
+        left = x0 if x0 < 140 else x0 - 22
+        d.ellipse([left, 116, left + 22, 148], fill=black)
+    d.polygon([(72, 112), (208, 112), (236, 196), (44, 196)], fill=(150, 205, 235), outline=black, width=9)
+    d.line([104, 182, 150, 126], fill=(235, 250, 255), width=10)            # glass shine
+    d.rounded_rectangle([34, 196, 246, 476], 40, fill=yellow, outline=black, width=10)  # hood
+    for y in (262, 336, 410):
+        d.line([46, y, 234, y], fill=(200, 150, 0), width=8)
+    d.rectangle([60, 492, 220, 520], fill=black)                            # rear panel
+    for x in (40, 214):
+        d.rectangle([x, 490, x + 26, 522], fill=(225, 30, 30))              # tail lights
+    return img
+
+
 def save_images():
     folder = HERE / "images"
     folder.mkdir(exist_ok=True)
     rng = random.Random(11)
+    auto_rickshaw().resize((128, 256), Image.LANCZOS).save(folder / "auto.png")
     shops, houses = [], []
     for i, spec in enumerate(SHOPS):
         name = f"shop{i + 1}.png"

@@ -23,7 +23,7 @@ Scroll to zoom, drag to move, and use the **Delay** box to change the speed.
 | --- | --- |
 | `city.nod.xml`, `city.edg.xml` | The road: ends, lanes, width, speed limit |
 | `vehicles.rou.xml` | Vehicle types, their share of traffic, and how often they arrive |
-| `scenery.add.xml`, `images/` | Divider, footpaths, trees, shops and houses |
+| `scenery.add.xml`, `images/` | Divider, footpaths, trees, shops, houses and the auto rickshaw picture |
 | `make_scenery.py` | Redraws the scenery (needs `python -m pip install pillow`) |
 | `view.settings.xml` | Starting zoom and animation speed |
 | `city.sumocfg` | Ties the files together |

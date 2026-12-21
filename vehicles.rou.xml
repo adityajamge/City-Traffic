@@ -17,8 +17,8 @@
                length="2.3" width="0.8" maxSpeed="4.5" accel="1.0" decel="3.0" minGap="0.8"
                latAlignment="right" minGapLat="0.3"/>
 
-        <!-- Auto rickshaw -->
-        <vType id="auto" probability="0.17" vClass="taxi" guiShape="rickshaw" color="255,200,0"
+        <!-- Auto rickshaw, drawn from a picture. White keeps the picture's own colours. -->
+        <vType id="auto" probability="0.17" vClass="taxi" guiShape="rickshaw" color="255,255,255" imgFile="images/auto.png"
                length="2.7" width="1.4" maxSpeed="12" accel="1.8" decel="4.5" minGap="1.2"
                latAlignment="compact" minGapLat="0.4"/>
 
