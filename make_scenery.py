@@ -161,7 +161,7 @@ def house(rng, width, wall, style):
 
 
 def auto_rickshaw():
-    """Top view of an auto rickshaw. The front points up, as sumo-gui expects."""
+    """Top view of an auto rickshaw, drawn nose up and then turned over for sumo-gui."""
     img = Image.new("RGBA", (280, 540), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     black, green, yellow = (20, 20, 20), (25, 135, 70), (255, 204, 0)
@@ -192,7 +192,7 @@ def save_images():
     folder = HERE / "images"
     folder.mkdir(exist_ok=True)
     rng = random.Random(11)
-    auto_rickshaw().resize((128, 256), Image.LANCZOS).save(folder / "auto.png")
+    auto_rickshaw().transpose(Image.FLIP_TOP_BOTTOM).resize((128, 256), Image.LANCZOS).save(folder / "auto.png")
     shops, houses = [], []
     for i, spec in enumerate(SHOPS):
         name = f"shop{i + 1}.png"
