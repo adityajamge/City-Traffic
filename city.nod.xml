@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two ends of a straight 300 m city road -->
+<nodes>
+    <node id="west" x="-150" y="0"/>
+    <node id="east" x="150"  y="0"/>
+</nodes>

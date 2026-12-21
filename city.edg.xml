@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Two one-way carriageways with a 2 m divider between them.
+    The network is built left-hand (netconvert's lefthand option), so eastbound
+    traffic uses the top half and westbound traffic uses the bottom half.
+    speed is in m/s (13.9 m/s = 50 km/h).
+-->
+<edges>
+    <edge id="eastbound" from="west" to="east" numLanes="2" width="3.5" speed="13.9" shape="-150,1 150,1"/>
+    <edge id="westbound" from="east" to="west" numLanes="2" width="3.5" speed="13.9" shape="150,-1 -150,-1"/>
+</edges>

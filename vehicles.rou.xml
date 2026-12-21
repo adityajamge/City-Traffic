@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!--
+        The traffic mix. "probability" is each vehicle's share of the traffic:
+        raise it to see more of that vehicle. length and width are in metres;
+        two wheelers are drawn a little larger than life so they are easy to see.
+    -->
+    <vTypeDistribution id="indian_traffic">
+        <!-- Two wheelers: they squeeze into gaps -->
+        <vType id="bike" probability="0.26" vClass="motorcycle" guiShape="motorcycle" color="220,30,30"
+               length="2.6" width="0.9" maxSpeed="16" accel="3.0" decel="6.0" minGap="1.0"
+               latAlignment="arbitrary" minGapLat="0.3" maxSpeedLat="1.5" lcPushy="0.5"/>
+        <vType id="scooter" probability="0.16" vClass="moped" guiShape="moped" color="0,200,220"
+               length="2.4" width="0.85" maxSpeed="13" accel="2.5" decel="5.0" minGap="1.0"
+               latAlignment="arbitrary" minGapLat="0.3" maxSpeedLat="1.2" lcPushy="0.3"/>
+        <vType id="bicycle" probability="0.05" vClass="bicycle" guiShape="bicycle" color="240,240,240"
+               length="2.3" width="0.8" maxSpeed="4.5" accel="1.0" decel="3.0" minGap="0.8"
+               latAlignment="right" minGapLat="0.3"/>
+
+        <!-- Auto rickshaw -->
+        <vType id="auto" probability="0.17" vClass="taxi" guiShape="rickshaw" color="255,200,0"
+               length="2.7" width="1.4" maxSpeed="12" accel="1.8" decel="4.5" minGap="1.2"
+               latAlignment="compact" minGapLat="0.4"/>
+
+        <!-- Cars -->
+        <vType id="car_white" probability="0.09" vClass="passenger" guiShape="passenger/hatchback" color="245,245,245"
+               length="3.8" width="1.7" maxSpeed="15" accel="2.6" decel="4.5" minGap="1.5"/>
+        <vType id="car_blue" probability="0.06" vClass="passenger" guiShape="passenger/sedan" color="40,90,200"
+               length="4.4" width="1.8" maxSpeed="16" accel="2.6" decel="4.5" minGap="1.5"/>
+        <vType id="suv_black" probability="0.05" vClass="passenger" guiShape="passenger/wagon" color="30,30,30"
+               length="4.6" width="1.9" maxSpeed="16" accel="2.4" decel="4.5" minGap="1.5"/>
+
+        <!-- Heavy and other vehicles -->
+        <vType id="tempo" probability="0.06" vClass="delivery" guiShape="delivery" color="60,180,75"
+               length="4.8" width="1.8" maxSpeed="12" accel="1.6" decel="4.0" minGap="1.8"/>
+        <vType id="city_bus" probability="0.05" vClass="bus" guiShape="bus" color="200,60,0"
+               length="11.0" width="2.5" maxSpeed="11" accel="1.2" decel="4.0" minGap="2.0"/>
+        <vType id="truck" probability="0.04" vClass="truck" guiShape="truck" color="150,75,30"
+               length="8.0" width="2.4" maxSpeed="10" accel="1.0" decel="4.0" minGap="2.0"/>
+        <vType id="ambulance" probability="0.01" vClass="emergency" guiShape="emergency" color="255,255,255"
+               length="5.0" width="2.0" maxSpeed="18" accel="2.8" decel="5.0" minGap="1.5">
+            <!-- Flashing blue light: other vehicles make way for it -->
+            <param key="has.bluelight.device" value="true"/>
+        </vType>
+    </vTypeDistribution>
+
+    <route id="to_east" edges="eastbound"/>
+    <route id="to_west" edges="westbound"/>
+
+    <!-- period="exp(0.6)" means about 0.6 new vehicles per second in each direction -->
+    <flow id="east" type="indian_traffic" route="to_east" begin="0" end="3600" period="exp(0.6)"
+          departLane="random" departPosLat="random" departSpeed="max"/>
+    <flow id="west" type="indian_traffic" route="to_west" begin="0" end="3600" period="exp(0.6)"
+          departLane="random" departPosLat="random" departSpeed="max"/>
+</routes>

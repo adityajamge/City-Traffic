@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <scheme name="real world"/>
+    <!-- Milliseconds of pause per step: 100 is real time, lower is faster -->
+    <delay value="100"/>
+    <!-- zoom: bigger is closer. x and y: the point at the centre of the screen -->
+    <viewport zoom="300" x="0" y="0"/>
+</viewsettings>

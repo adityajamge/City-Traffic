@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="city.net.xml"/>
+        <route-files value="vehicles.rou.xml"/>
+        <additional-files value="scenery.add.xml"/>
+    </input>
+    <time>
+        <step-length value="0.1"/>
+    </time>
+    <processing>
+        <!-- Lets vehicles share a lane side by side, as on Indian roads -->
+        <lateral-resolution value="0.5"/>
+    </processing>
+    <gui_only>
+        <gui-settings-file value="view.settings.xml"/>
+    </gui_only>
+</configuration>
